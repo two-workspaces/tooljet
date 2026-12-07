@@ -1,0 +1,7 @@
+{
+  "name": "ToolJet",
+  "description": "ToolJet CE low-code internal tools + Postgres/PostgREST, admin set at boot.",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/tooljet/main/icon.svg",
+  "short_name": "ToolJet Server"
+}
