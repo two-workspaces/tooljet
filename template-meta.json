@@ -4,5 +4,6 @@
   "category": "Other",
   "image": "https://raw.githubusercontent.com/two-workspaces/tooljet/main/icon.svg",
   "short_name": "ToolJet Server",
-  "id": "06b9bda5-2426-4f9f-8763-3c814d49c165"
+  "id": "06b9bda5-2426-4f9f-8763-3c814d49c165",
+  "published": true
 }
