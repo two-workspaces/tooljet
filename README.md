@@ -41,7 +41,7 @@
 
 **Keep the keys.** `LOCKBOX_MASTER_KEY` encrypts every saved data source credential. Don't change it once ToolJet has data, and keep a copy with your backups.
 
-**Resources.** RESOURCES_PLACEHOLDER
+**Resources.** Measured on Railway: ToolJet uses about 0.35 GB at rest and 0.45–0.5 GB while building apps, Postgres 0.1–0.3 GB and PostgREST under 0.1 GB, so about 0.5 GB at rest and 0.9 GB busy for the three services together. ToolJet sizes Node's memory to the service's limit, so it also runs within the Free plan's 0.5 GB per service; for a team building many apps, give the ToolJet service 1 GB or more. Below 0.5 GB the service shows a page saying so instead of restarting in a loop.
 
 Notes and limits:
 
