@@ -3,7 +3,7 @@
 # wait for Postgres, database setup and migrations), and on top of it:
 #  - checks the variables and the memory first, and serves a notice page instead of crash-looping;
 #  - sizes Node's heap to the service's memory (the image hard-codes 4 GB);
-#  - creates the first super admin on a loopback port before the public port opens.
+#  - creates the first administrator on a loopback port before the public port opens.
 set -u
 cd /app
 
@@ -30,13 +30,13 @@ done
 	|| notice "TOOLJET_ADMIN_PASSWORD must be at least 12 characters."
 
 # --- memory ----------------------------------------------------------------------------
-MIN_MB=${MIN_MEMORY_MB:-900}
+MIN_MB=${MIN_MEMORY_MB:-450}
 mem_mb=0
 if [ -r /sys/fs/cgroup/memory.max ] && [[ "$(cat /sys/fs/cgroup/memory.max)" =~ ^[0-9]+$ ]]; then
 	mem_mb=$(( $(cat /sys/fs/cgroup/memory.max) / 1048576 ))
 fi
 if [ "$mem_mb" -gt 0 ] && [ "${MEMORY_CHECK:-true}" != false ] && [ "$mem_mb" -lt "$MIN_MB" ]; then
-	notice "ToolJet needs at least 1 GB of memory and this service has ${mem_mb} MB (the Free plan gives 0.5 GB per service). Move to a plan with more memory, or set MEMORY_CHECK=false to try anyway."
+	notice "ToolJet needs at least 0.5 GB of memory and this service has ${mem_mb} MB. Raise the memory limit in the service's Settings, or set MEMORY_CHECK=false to try anyway."
 fi
 if [ "$mem_mb" -gt 0 ]; then
 	heap=$(( mem_mb * 7 / 10 ))
@@ -59,10 +59,10 @@ fi
 npm run db:setup:prod \
 	|| notice "Database setup failed (see the deploy logs). Usually the Postgres password variables don't match; fix them and redeploy."
 
-# --- first super admin, before the public port opens -----------------------------------
+# --- first administrator, before the public port opens -----------------------------------
 users=$(PGPASSWORD="$PG_PASS" psql -h "$PG_HOST" -p "${PG_PORT:-5432}" -U "$PG_USER" -d "$PG_DB" -tAc 'SELECT count(*) FROM users' 2>/dev/null)
 if [ "$users" = 0 ]; then
-	echo "railway: no users yet, creating the first super admin on a loopback port"
+	echo "railway: no users yet, creating the first administrator on a loopback port"
 	PORT=3999 LISTEN_ADDR=127.0.0.1 npm run start:prod &
 	pid=$!
 	ok=

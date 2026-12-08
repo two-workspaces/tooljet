@@ -6,10 +6,10 @@
 
 ## About Hosting ToolJet
 
-- **Yours from the first second.** A fresh ToolJet lets its first visitor become super admin. Here the super admin is created from `TOOLJET_ADMIN_EMAIL` and the generated `TOOLJET_ADMIN_PASSWORD` on a private port before the public one opens, and public sign-up is off (`DISABLE_SIGNUPS=true`): the admin invites people.
+- **Yours from the first second.** A fresh ToolJet lets its first visitor create the workspace and become its administrator. Here the administrator is created from `TOOLJET_ADMIN_EMAIL` and the generated `TOOLJET_ADMIN_PASSWORD` on a private port before the public one opens, and public sign-up is off (`DISABLE_SIGNUPS=true`): the admin invites people.
 - **Three services.** ToolJet (server and web app, with its job queue's Redis bundled inside), Postgres for ToolJet's own data and for ToolJet Database, and PostgREST, which ToolJet Database queries go through. Everything is kept in Postgres on a Railway volume, so apps, data sources and tables survive redeploys and upgrades.
 - **Secrets generated.** The lockbox key that encrypts data source credentials, the cookie secret and the PostgREST secret are generated at deploy.
-- **A clear page instead of a crash loop.** If a secret or the admin login is malformed, a database variable is missing, or the service has less than 1 GB of memory, the service shows a page that says what to fix.
+- **A clear page instead of a crash loop.** If a secret or the admin login is malformed, a database variable is missing, or the service has less than 0.5 GB of memory, the service shows a page that says what to fix.
 
 ## Common Use Cases
 
